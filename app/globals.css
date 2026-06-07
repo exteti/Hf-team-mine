@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --yellow: #ffd000;
+  --black: #0b0b0b;
+  --card-bg: #111111;
+  --border: rgba(255, 208, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0b0b0b;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffd000;
+  border-radius: 2px;
+}
+
+/* Glow utilities */
+.glow-yellow {
+  box-shadow: 0 0 20px rgba(255, 208, 0, 0.3), 0 0 40px rgba(255, 208, 0, 0.1);
+}
+
+.glow-yellow-text {
+  text-shadow: 0 0 20px rgba(255, 208, 0, 0.5);
+}
+
+.glow-yellow-border {
+  border-color: #ffd000;
+  box-shadow: 0 0 10px rgba(255, 208, 0, 0.2);
+}
+
+/* Card hover */
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(255, 208, 0, 0.15);
+  border-color: rgba(255, 208, 0, 0.4);
+}
+
+/* Clip path for hero accent */
+.clip-hero {
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+
+/* Animate on scroll */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Yellow line accent */
+.line-accent::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 100%;
+  background: #ffd000;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* HF watermark */
+.hf-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.hf-watermark::after {
+  content: 'HF';
+  font-family: var(--font-orbitron);
+  font-size: clamp(200px, 30vw, 400px);
+  font-weight: 900;
+  color: rgba(255, 208, 0, 0.02);
+  letter-spacing: -0.05em;
+  user-select: none;
+}
+
+/* Button styles */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #fbbf24;
+  color: #000000;
+  font-family: var(--font-rajdhani, sans-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background: #ffe040;
+  box-shadow: 0 0 20px rgba(255, 208, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #fbbf24;
+  color: #fbbf24;
+  font-family: var(--font-rajdhani, sans-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: all 0.2s ease;
+}
+.btn-outline:hover {
+  background: rgba(255, 208, 0, 0.1);
+  box-shadow: 0 0 20px rgba(255, 208, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Table styles */
+.esports-table th {
+  color: #fbbf24;
+  font-family: var(--font-rajdhani, sans-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  background: rgba(255, 208, 0, 0.05);
+  border-bottom: 1px solid rgba(255, 208, 0, 0.2);
+}
+.esports-table td {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-family: var(--font-inter, sans-serif);
+  color: #d1d5db;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.esports-table tr:hover td {
+  background: rgba(255, 208, 0, 0.03);
+}
+
+/* Input styles */
+.esports-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-family: var(--font-inter, sans-serif);
+  transition: border-color 0.2s ease;
+  outline: none;
+}
+.esports-input:focus {
+  border-color: #ffd000;
+  box-shadow: 0 0 0 1px rgba(255, 208, 0, 0.2);
+}
+
+/* Section title */
+.section-title {
+  font-family: var(--font-orbitron, sans-serif);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.section-title span {
+  color: #ffd000;
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
